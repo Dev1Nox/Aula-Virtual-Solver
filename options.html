@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quiz Solver · Ajustes</title>
+<style>
+  body{font:15px system-ui,sans-serif;max-width:680px;margin:32px auto;padding:0 16px;color:#222}
+  label{display:block;margin:16px 0 4px;font-weight:600}
+  input[type=text],input[type=password],input[type=number],textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bbb;border-radius:6px;font:inherit}
+  textarea{min-height:180px}
+  .row{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .row label{margin:0;font-weight:400}
+  small{color:#666}
+  button{margin-top:20px;padding:10px 18px;border:0;border-radius:6px;background:#2563eb;color:#fff;font:inherit;cursor:pointer}
+  .chip{margin:4px 4px 0 0;padding:4px 8px;background:#e5e7eb;color:#111;border-radius:12px;font-size:13px}
+  #ok{margin-left:12px;color:#15803d}
+</style>
+</head>
+<body>
+<h1>Aula Virtual Quiz Solver</h1>
+
+<label for="provider">Proveedor de IA (solo se usa uno a la vez)</label>
+<select id="provider" style="width:100%;padding:8px;border-radius:6px;border:1px solid #bbb;font:inherit">
+  <option value="groq">Groq</option>
+  <option value="gemini">Gemini (Google AI Studio)</option>
+</select>
+
+<div id="sec-groq">
+  <label for="groqKey">API key de Groq</label>
+  <input type="password" id="groqKey" placeholder="gsk_...">
+  <small>Se guarda solo en este navegador (chrome.storage.local).</small>
+
+  <label for="groqModel">Modelo de Groq</label>
+  <input type="text" id="groqModel">
+  <small>Por defecto openai/gpt-oss-120b. Los modelos de Groq cambian a menudo: pulsa el botón para ver los que tiene tu cuenta y haz clic en uno para elegirlo (luego Guardar).</small>
+  <div><button id="listGroq" type="button" style="margin-top:8px;background:#374151">Ver modelos disponibles</button></div>
+  <div id="modelsGroq" style="margin-top:8px"></div>
+</div>
+
+<div id="sec-gemini" style="display:none">
+  <label for="geminiKey">API key de Gemini</label>
+  <input type="password" id="geminiKey" placeholder="AIza...">
+  <small>Gratis en aistudio.google.com (Get API key). Se guarda solo en este navegador. En el plan gratuito Google puede usar lo que envías para mejorar sus productos.</small>
+
+  <label for="geminiModel">Modelo de Gemini</label>
+  <input type="text" id="geminiModel">
+  <small>Por defecto gemini-flash-latest (siempre apunta al Flash más reciente). Pulsa el botón para ver los modelos de tu cuenta y haz clic en uno para elegirlo (luego Guardar). Los Pro pueden no ser gratuitos: si da error 429 con «limit: 0», usa un Flash.</small>
+  <div><button id="listGemini" type="button" style="margin-top:8px;background:#374151">Ver modelos disponibles</button></div>
+  <div id="modelsGemini" style="margin-top:8px"></div>
+</div>
+
+<label for="context">Material de apoyo (opcional pero recomendable)</label>
+<textarea id="context" placeholder="Pega aquí el resumen del libro, los apuntes o el temario sobre el que va el cuestionario."></textarea>
+<small>En preguntas sobre un libro o unos apuntes concretos, esto marca la diferencia entre acertar y adivinar.</small>
+
+<label for="trigger">Modo discreto: controles</label>
+<select id="trigger" style="width:100%;padding:8px;border-radius:6px;border:1px solid #bbb;font:inherit">
+  <option value="ens">Certificado de conformidad = Siguiente pregunta · Drogas = Parar</option>
+  <option value="drogas">Solo Drogas: cada clic = siguiente pregunta</option>
+</select>
+<small>Son los iconos del pie de EducaMadrid (abajo a la derecha). Si hay un error se oculta el botón de ayuda; al resolverse, vuelve a aparecer.</small>
+
+<div class="row"><input type="checkbox" id="showPanel"><label for="showPanel">Mostrar también el panel flotante (útil para depurar)</label></div>
+
+<button id="save">Guardar</button><span id="ok"></span>
+<script src="options.js"></script>
+</body>
+</html>
